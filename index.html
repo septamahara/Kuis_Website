@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Sains Ilmiah (UAT)</title>
+    <meta name="description" content="Platform UAT Kuis Matakuliah Ilmu Pengetahuan Alam meliputi Fisika, Biologi, dan Kimia.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <header>
+        <div class="logo">
+            <i data-lucide="atom"></i>
+            <span>SainsAcademy</span>
+        </div>
+        <nav>
+            <button id="nav-home" class="nav-btn active">Beranda</button>
+            <button id="nav-leaderboard" class="nav-btn">Leaderboard</button>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        <!-- Views will be injected here via JS -->
+    </main>
+
+    <!-- Templates -->
+    <template id="tmpl-home">
+        <div class="home-view fade-in">
+            <h1>Platform UAT: Kuis Sains Terpadu</h1>
+            <p class="subtitle">Pilih matakuliah Ilmu Pengetahuan Alam untuk memulai sesi User Acceptance Testing.</p>
+            <div class="subject-grid">
+                <button class="subject-card biologi" data-subject="biologi">
+                    <i data-lucide="microscope" class="card-icon"></i>
+                    <h2>Biologi</h2>
+                    <p>Sistem pencernaan, sel, anatomi.</p>
+                </button>
+                <button class="subject-card fisika" data-subject="fisika">
+                    <i data-lucide="rocket" class="card-icon"></i>
+                    <h2>Fisika</h2>
+                    <p>Mekanika, termodinamika, optik.</p>
+                </button>
+                <button class="subject-card kimia" data-subject="kimia">
+                    <i data-lucide="flask-conical" class="card-icon"></i>
+                    <h2>Kimia</h2>
+                    <p>Ikatan kimia, stoikiometri, reaksi.</p>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template id="tmpl-quiz">
+        <div class="quiz-view slide-up">
+            <div class="quiz-header">
+                <div>
+                    <span class="subject-badge" id="quiz-subject-badge">Biologi</span>
+                    <span class="progress-text">Soal <span id="current-q">1</span>/<span id="total-q">10</span></span>
+                </div>
+                <div class="timer">
+                    <i data-lucide="clock"></i>
+                    <span id="time-left">00:30</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question-container">
+                <h2 id="question-text">Loading question...</h2>
+                <div class="options-grid" id="options-grid">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tmpl-result">
+        <div class="result-view zoom-in">
+            <div class="score-ring">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" id="score-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage" id="score-percentage">0%</text>
+                </svg>
+            </div>
+            <h2 id="result-message">Luar Biasa!</h2>
+            <p>Anda menjawab benar <span id="correct-count">0</span> dari <span id="total-count">0</span> soal.</p>
+            <div class="result-actions">
+                <button class="btn-primary" id="btn-restart">Coba Lagi</button>
+                <button class="btn-secondary" id="btn-home">Kembali ke Beranda</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+    <script> lucide.createIcons(); </script>
+</body>
+</html>
